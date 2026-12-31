@@ -114,7 +114,7 @@ One known problem in 0.1: someone you have linked with may be able to make Ward 
 
 ## Volume 1: the book, and how to use it
 
-**Foundations for Theoretically Perfect Communication in the Quantum Age.** *Consumer Theoretics, Volume 1: Perfect Secrecy on the Phone You Already Own.* Free to read, share and translate (CC BY-NC 4.0). [VOLUME 1 LINK, when the record is up]
+**Foundations for Theoretically Perfect Communication in the Quantum Age.** *Consumer Theoretics, Volume 1: Perfect Secrecy on the Phone You Already Own.* Free to read, share and translate (CC BY-NC 4.0). [Read or download Volume 1 on Zenodo](https://doi.org/10.5281/zenodo.25852316)
 
 It is two books, and each has its own job:
 
