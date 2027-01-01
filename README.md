@@ -72,6 +72,14 @@ For anyone who would rather test Ward than trust it. Every PERFECT message goes 
 
 The seal's specification: [doi:10.5281/zenodo.24638344](https://doi.org/10.5281/zenodo.24638344). Volume 1, Book A, "Start here" walks through the same checks by hand.
 
+## What backs every claim
+
+- **65 referees, 521 planted breaks.** Every test runs on the shipped code, then on deliberately broken copies of it; a test that cannot catch a break counts as a failure. Volume 1, Book A lists every one.
+- **Checked against tools we did not write.** X25519, HKDF, SHA-3 and ML-KEM-1024 against OpenSSL, both ways; the RFC 7748, RFC 9106 and RFC 7693 test vectors, and BIP-340's official vectors. The pad's noise test gives the same numbers as NIST's own SP 800-90B tool.
+- **Two seals, written apart, must agree byte for byte.** That is the 187-case check above.
+- **The book rebuilds the program.** Two PDF readers we did not write (poppler and Apple's PDFKit) rebuilt all 304 files printed in Book B byte for byte from its pages and matched all 463 page fingerprints; a copy with one character changed failed on both.
+- **One signing key.** Android refuses any update signed with a different key, and Ward shows the fingerprint it read from your installed copy.
+
 ## The four labels
 
 | Label | What protects the message |
@@ -81,17 +89,17 @@ The seal's specification: [doi:10.5281/zenodo.24638344](https://doi.org/10.5281/
 | <img src="readme-images/tag-strong.png" height="22" alt="STRONG"> | X25519 and ML-KEM-1024 together: both would have to be broken. Used before you have met. |
 | <img src="readme-images/tag-plain.png" height="22" alt="PLAIN"> | An ordinary text or picture message. Your carrier can read and keep it; Ward protects it on your phone only. |
 
-## Protected, and not protected
+## What Ward protects
 
-| Protected | Not protected |
-|---|---|
-| Ward messages between linked phones: sealed (STRONG or PERFECT) and sent only through Tor | Ordinary texts and picture messages on the phone network: your carrier can read and keep them |
-| Everything Ward keeps on the phone: sealed under your lock and the phone's security chip | That you use Tor: someone watching your connection sees it |
-| Who sent a sealed message, to whom, and what it says: relays never see them | Which of your tags were asked for together, seen over many checks (never by whom); a sealed group's members, linked to each other |
-| What you type: Ward's own keyboard, no keyboard app sees it | Old sealed copies left on the phone's memory chip after a delete |
-| Wrong tries never erase anything | Someone who can rewrite Ward's files can set the count of wrong tries back |
+- Ward messages between linked phones: sealed (STRONG or PERFECT) and sent only through Tor.
+- Everything Ward keeps on the phone: sealed under your lock and the phone's security chip.
+- Who sent a sealed message, to whom, and what it says: relays never see them.
+- What you type: Ward has its own keyboard, so no keyboard app sees it.
+- Wrong tries never erase anything.
 
-One known problem in 0.1: someone you have linked with may be able to make Ward close by sending a specially made message. We know of no way it exposes your messages or keys. Until it is fixed, link only with people you trust. Every limit is inside the app (Settings > About Ward > **What Ward cannot hide**) and in HONESTY.md and KNOWN-ISSUES.md in the source archive.
+Ward lists everything it cannot hide, in plain words, inside the app (Settings > About Ward > **What Ward cannot hide**) and in HONESTY.md in the source archive.
+
+One known problem in 0.1: someone you have linked with may be able to make Ward close by sending a specially made message. We know of no way it exposes your messages or keys. Until it is fixed, link only with people you trust.
 
 ## How it works
 
@@ -122,8 +130,6 @@ It is two books, and each has its own job:
 - **To test Ward instead of trusting it: Book A, "Start here: check it yourself" (pages 9 to 23).** The seal checked byte by byte, with answers to check against and a program short enough to read in five minutes. It uses the same `ward-0.1-seal-vectors.zip` as the checks above.
 - **To check the code itself: Book B, The Source (468 pages).** Ward 0.1 printed as signed, with a fingerprint on every sheet, so anyone can rebuild every printed file from the pages and compare it with the signed program.
 
-Perfect secrecy covers what a message says, when the conditions the book states hold. Everything else Ward uses is marked as what it is.
-
 ## Read more
 
 - **The doctrine behind PERFECT.** [AriaVenona](https://doi.org/10.5281/zenodo.20499273) and [Perfect Is Not Enough: Sixteen Laws for One-Time-Pad Systems](https://doi.org/10.5281/zenodo.23992981).
@@ -131,7 +137,7 @@ Perfect secrecy covers what a message says, when the conditions the book states 
 
 ## Licence
 
-AGPL-3.0-only, or a paid commercial licence from AriaLabs Systems LLC. LICENSE, COMMERCIAL-LICENSE.md and NOTICE (the parts made by others, under their own licences) are inside `ward-0.1-source.zip`. Copyright 2026 AriaLabs Systems LLC. Ward does not take code from outside contributors yet: AriaLabs Systems LLC offers Ward under two licences, so it has to own every line of its own code. Bug reports and ideas are welcome.
+AGPL-3.0-only, or a paid commercial licence from AriaLabs Systems LLC. LICENSE, COMMERCIAL-LICENSE.md and NOTICE (the parts made by others, under their own licences) are in this repository and inside `ward-0.1-source.zip`. Copyright 2026 AriaLabs Systems LLC. Bug reports and ideas are welcome.
 
 ## Report a problem
 
