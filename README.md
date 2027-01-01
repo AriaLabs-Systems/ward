@@ -2,7 +2,7 @@
   <img src="readme-images/ward-banner-slim.png" width="800" alt="Ward. Perfect secrecy, in your pocket. Version 0.1, Android 12 or newer, no servers, no accounts, Tor built in.">
 </p>
 
-Ward is a texting app for Android. It texts anyone, as the phone's own messaging app does. Between its own users it seals messages, pictures, files, voice notes and short video clips, and labels each one PLAIN, STRONG, STRONG+ or PERFECT so you can see what protects it. It has no servers and no accounts.
+Ward is a one-time pad (OTP) messenger for Android. It seals your messages with the only cipher mathematically proven unbreakable, even by a quantum computer, when the pad is truly random and never reused (Shannon, 1949). The pad is made on your phone from its own timing noise, tested, and handed over in person by touch. Ward also sends ordinary texts to anyone, like your phone's own messaging app, and labels every message PLAIN, STRONG, STRONG+ or PERFECT so you always know what protects it. No servers. No accounts.
 
 <table>
 <tr><td><b>Version</b></td><td>0.1</td></tr>
@@ -42,11 +42,11 @@ The three files on the release, and their SHA-256 fingerprints:
 
 ```
 f0820994032dbf2c1a24aae5bb6ff47db57398589c46111a73cb163099e41cb6  ward-0.1-release-signed.apk
-01f5bb2ad76a37cbba5eb61c532420978831834c56364ca621724bed26a7b096  ward-0.1-source.zip
+9fab2369fbfed2f3df710ab89d6f0704fb5ffdb52fb443fcc1ba29af7a12d78c  ward-0.1-source.zip
 2a3a9e4d133a9cacd6ad9ce3ade1a029196aaef6fd5a87936176631affbab84b  ward-0.1-seal-vectors.zip
 ```
 
-Save those three lines as `SUMS.txt` next to the files and run `shasum -a 256 -c SUMS.txt` (on Linux: `sha256sum -c SUMS.txt`). Every line must say OK. The app is 5,875,932 bytes, the source 61,485,425 bytes, the vectors 629,394 bytes.
+Save those three lines as `SUMS.txt` next to the files and run `shasum -a 256 -c SUMS.txt` (on Linux: `sha256sum -c SUMS.txt`). Every line must say OK. The app is 5,875,932 bytes, the source 60,711,705 bytes, the vectors 629,394 bytes.
 
 The key that signs Ward. After you install, Ward shows the same number under Settings > About Ward, and Android refuses any update signed with a different key:
 
