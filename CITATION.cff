@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use Ward in your work, please cite it as below."
+title: "Ward"
+type: software
+abstract: "One-time-pad messenger for Android. The pad is made on your phone, tested with NIST's methods, and handed over in person."
+authors:
+  - name: "AriaLabs Systems LLC"
+    website: "https://arialabssystems.com"
+version: "0.1"
+date-released: "2026-12-31"
+doi: 10.5281/zenodo.25852344
+license: AGPL-3.0-only
+repository-code: "https://github.com/AriaLabs-Systems/ward"
+url: "https://arialabssystems.com"
